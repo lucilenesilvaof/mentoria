@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rota da Monetização</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #e2c172;
+    --gold-pale: rgba(201,168,76,0.12);
+    --dark: #111;
+    --dark2: #1a1a1a;
+    --card: #1e1b14;
+    --white: #f5f0e8;
+    --muted: #9a8f7a;
+  }
+  body {
+    background: var(--dark2);
+    font-family: 'Montserrat', sans-serif;
+    color: var(--white);
+    margin: 0; padding: 0;
+  }
+
+  /* ── URGÊNCIA TOPO ── */
+  .urgency-bar {
+    background: #8B0000;
+    text-align: center;
+    padding: 10px 16px;
+    font-size: 10px; font-weight: 800;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: #fff;
+    animation: pulse-bar 2s infinite;
+  }
+  @keyframes pulse-bar { 0%,100%{opacity:1} 50%{opacity:0.85} }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 36px 24px 28px;
+    text-align: center;
+    border-bottom: 1px solid #2a2515;
+    background:
+      radial-gradient(ellipse at 50% -20%, rgba(201,168,76,0.13) 0%, transparent 65%),
+      var(--dark);
+    position: relative;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); font-weight: 700;
+    border: 1px solid rgba(201,168,76,0.35);
+    padding: 5px 16px; margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 9vw, 52px);
+    font-weight: 900; line-height: 1.05;
+    color: var(--white);
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; display: block; }
+  .hero-promise {
+    margin-top: 16px;
+    font-size: 13.5px; font-weight: 600;
+    color: var(--white); line-height: 1.7;
+  }
+  .hero-promise span { color: var(--gold); }
+  .hero-sub {
+    margin-top: 10px;
+    font-size: 11.5px; color: var(--muted); line-height: 1.7;
+  }
+
+  /* ── DOR ── */
+  .pain-section {
+    padding: 28px 24px;
+    background: #111;
+    border-bottom: 1px solid #2a2515;
+  }
+  .pain-title {
+    font-size: 15px; font-weight: 800;
+    color: var(--white); margin-bottom: 18px;
+    line-height: 1.4;
+  }
+  .pain-title span { color: var(--gold); }
+  .pain-list { display: flex; flex-direction: column; gap: 10px; }
+  .pain-item {
+    display: flex; align-items: flex-start; gap: 11px;
+    padding: 11px 13px;
+    background: rgba(255,255,255,0.03);
+    border-left: 2px solid #8B0000;
+    border-radius: 1px;
+    font-size: 12px; color: #ccc; line-height: 1.5;
+  }
+  .pain-item .pi { color: #c0392b; font-size: 14px; flex-shrink:0; margin-top:1px; }
+
+  /* ── VIRADA ── */
+  .turn-section {
+    padding: 28px 24px;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.07) 0%, transparent 70%);
+    border-bottom: 1px solid #2a2515;
+  }
+  .turn-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 14px; }
+  .turn-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(22px, 5vw, 30px); font-weight: 900;
+    color: var(--white); line-height: 1.25; margin-bottom: 14px;
+  }
+  .turn-title em { color: var(--gold); font-style: italic; }
+  .turn-text { font-size: 12.5px; color: var(--muted); line-height: 1.75; }
+  .turn-text strong { color: var(--white); }
+
+  /* ── TRANSFORMAÇÃO ── */
+  .transform-section {
+    padding: 24px 24px;
+    border-bottom: 1px solid #2a2515;
+    background: var(--dark);
+  }
+  .sec-title {
+    font-size: 8.5px; letter-spacing: 2.5px; text-transform: uppercase;
+    color: var(--gold); font-weight: 700; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sec-title::after { content:''; flex:1; height:1px; background:#2a2515; }
+  .before-after {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;
+  }
+  .ba-box { padding: 14px 12px; border-radius: 2px; }
+  .ba-before { background: rgba(139,0,0,0.12); border: 1px solid rgba(139,0,0,0.25); }
+  .ba-after  { background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.25); }
+  .ba-tag { font-size: 8px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+  .ba-before .ba-tag { color: #c0392b; }
+  .ba-after  .ba-tag { color: var(--gold); }
+  .ba-item { font-size: 10.5px; color: #ccc; line-height: 1.6; margin-bottom: 6px; display: flex; gap: 6px; }
+  .ba-before .ba-item::before { content:'✗'; color:#c0392b; flex-shrink:0; }
+  .ba-after  .ba-item::before { content:'✓'; color:var(--gold); flex-shrink:0; }
+
+  /* ── MÓDULOS ── */
+  .mod-list { display:flex; flex-direction:column; gap:8px; }
+  .mod-item {
+    display:flex; align-items:flex-start; gap:11px;
+    padding:11px 13px; background:var(--card);
+    border-left:2px solid var(--gold); border-radius:1px;
+  }
+  .mod-n { font-size:9px; color:var(--gold); font-weight:700; letter-spacing:1px; min-width:20px; margin-top:2px; }
+  .mod-text { font-size:11.5px; color:var(--white); font-weight:700; line-height:1.4; }
+  .mod-text span { display:block; font-size:10.5px; font-weight:400; color:var(--muted); margin-top:2px; }
+
+  /* ── INCLUI ── */
+  .inc-section { padding:24px 24px; border-bottom:1px solid #2a2515; }
+  .inc-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .inc-item {
+    display:flex; align-items:center; gap:9px;
+    background:var(--card); border:1px solid #2a2515;
+    border-radius:2px; padding:10px 11px;
+  }
+  .inc-icon { font-size:16px; flex-shrink:0; }
+  .inc-text { font-size:11px; font-weight:700; color:var(--white); line-height:1.3; }
+  .inc-text small { display:block; font-size:9.5px; font-weight:400; color:var(--muted); }
+
+  /* ── BÔNUS ── */
+  .bonus-section { padding:24px 24px; border-bottom:1px solid #2a2515; background:var(--dark); }
+  .bonus-list { display:flex; flex-direction:column; gap:7px; }
+  .bonus-item {
+    display:flex; align-items:center; gap:10px;
+    background:var(--gold-pale);
+    border:1px solid rgba(201,168,76,0.2);
+    border-radius:2px; padding:10px 13px;
+    font-size:11.5px; font-weight:700; color:var(--gold-light);
+  }
+  .bonus-item::before { content:'✦'; font-size:9px; color:var(--gold); flex-shrink:0; }
+
+  /* ── PROVA SOCIAL ── */
+  .social-section {
+    padding: 24px 24px;
+    border-bottom: 1px solid #2a2515;
+    background: #111;
+  }
+  .testimonial {
+    background: var(--card);
+    border: 1px solid #2a2515;
+    border-left: 3px solid var(--gold);
+    border-radius: 2px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+  }
+  .testimonial p { font-size: 11.5px; color: #ccc; line-height: 1.7; font-style: italic; margin-bottom: 8px; }
+  .testimonial p::before { content:'"'; color:var(--gold); font-size:18px; font-family:'Playfair Display',serif; }
+  .testimonial p::after  { content:'"'; color:var(--gold); font-size:18px; font-family:'Playfair Display',serif; }
+  .test-author { font-size: 10px; font-weight: 700; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── PREÇO ── */
+  .price-section {
+    padding: 30px 24px 24px;
+    text-align: center;
+    border-bottom: 1px solid #2a2515;
+    background: radial-gradient(ellipse at 50% 100%, rgba(201,168,76,0.06) 0%, transparent 70%), var(--dark);
+  }
+  .price-from { font-size:12px; color:#5a5040; text-decoration:line-through; margin-bottom:2px; }
+  .price-val {
+    font-family:'Playfair Display',serif;
+    font-size:72px; font-weight:900; color:var(--gold); line-height:1;
+  }
+  .price-val sup { font-size:28px; vertical-align:super; }
+  .price-save {
+    display:inline-block; margin-top:10px;
+    background:var(--gold); color:var(--dark);
+    font-size:10px; font-weight:800; letter-spacing:2px;
+    padding:6px 18px; text-transform:uppercase;
+  }
+  .price-note { margin-top:10px; font-size:10.5px; color:var(--muted); }
+  .price-urgency {
+    margin-top: 14px;
+    font-size: 11px; font-weight: 700;
+    color: #c0392b;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── PIX ── */
+  .pix-highlight {
+    margin: 20px 24px 0;
+    padding: 22px 20px;
+    background: var(--gold);
+    border-radius: 3px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    position: relative; overflow: hidden;
+  }
+  .pix-highlight::before {
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(135deg,rgba(255,255,255,0.1) 0%,transparent 60%);
+    pointer-events:none;
+  }
+  .pix-highlight:hover { background:var(--gold-light); }
+  .pix-highlight:active { transform:scale(0.98); }
+  .pix-badge {
+    display:inline-block; background:var(--dark); color:var(--gold);
+    font-size:8px; font-weight:800; letter-spacing:2px;
+    padding:4px 12px; text-transform:uppercase; border-radius:20px; margin-bottom:12px;
+  }
+  .pix-main-icon { font-size:34px; display:block; margin-bottom:8px; }
+  .pix-title { font-size:22px; font-weight:900; color:var(--dark); letter-spacing:1px; text-transform:uppercase; margin-bottom:5px; }
+  .pix-value { font-size:14px; font-weight:700; color:#3a2a00; margin-bottom:12px; }
+  .pix-cta {
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--dark); color:var(--gold);
+    font-size:12px; font-weight:800; letter-spacing:1.5px;
+    padding:11px 24px; border-radius:2px; text-transform:uppercase;
+  }
+  .pix-sub { margin-top:10px; font-size:10px; color:#4a3800; font-weight:600; }
+
+  .pix-code-area {
+    display:none; margin:10px 24px 0;
+    background:#0d0d0d; border:1px solid rgba(201,168,76,0.35);
+    border-radius:3px; padding:14px; text-align:center;
+  }
+  .pix-code-area p { font-size:10px; color:var(--muted); margin-bottom:8px; }
+  .pix-code-area code {
+    display:block; font-size:8px; color:var(--gold);
+    word-break:break-all; line-height:1.6;
+    background:#1a1a1a; padding:10px; border-radius:2px; user-select:all;
+  }
+  .copy-again { display:inline-block; margin-top:10px; font-size:10px; color:var(--gold); cursor:pointer; font-weight:700; }
+
+  /* ── CARTÃO ── */
+  .card-pay {
+    margin: 12px 24px 0;
+    background:var(--card); border:1px solid #2a2515;
+    border-radius:3px; padding:14px 16px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .card-pay-icon { font-size:24px; flex-shrink:0; }
+  .card-pay-text { font-size:11px; color:var(--white); font-weight:700; line-height:1.5; }
+  .card-pay-text small { display:block; font-size:10px; font-weight:400; color:var(--muted); margin-top:2px; }
+
+  /* ── WHATSAPP ── */
+  .wa-btn {
+    display:block; margin:12px 24px 24px;
+    background:#25D366; border-radius:3px;
+    padding:16px; text-align:center;
+    text-decoration:none; cursor:pointer;
+  }
+  .wa-btn:hover { background:#20ba58; }
+  .wa-icon { font-size:22px; margin-bottom:5px; display:block; }
+  .wa-title { font-size:13px; font-weight:800; color:#fff; letter-spacing:1px; text-transform:uppercase; margin-bottom:3px; }
+  .wa-sub { font-size:11px; color:rgba(255,255,255,0.85); margin-bottom:8px; }
+  .wa-cta { display:inline-flex; align-items:center; gap:7px; background:#fff; color:#25D366; font-size:11px; font-weight:800; padding:8px 20px; border-radius:2px; letter-spacing:1px; text-transform:uppercase; }
+
+  /* ── GARANTIA ── */
+  .guarantee {
+    margin: 0 24px 20px;
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 3px; padding: 16px;
+    display: flex; align-items: center; gap: 14px;
+    background: var(--gold-pale);
+  }
+  .guarantee-icon { font-size: 30px; flex-shrink:0; }
+  .guarantee-text { font-size: 11px; color: var(--white); line-height: 1.6; }
+  .guarantee-text strong { color: var(--gold); display:block; margin-bottom:3px; font-size:12px; }
+
+  /* ── CTA FINAL ── */
+  .cta-block {
+    padding: 24px 24px; text-align: center;
+    background: var(--card); border-top: 1px solid #2a2515;
+  }
+  .cta-text { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
+  .cta-text strong { color: var(--white); }
+  .cta-btn {
+    display:inline-block; background:transparent;
+    border:1.5px solid var(--gold); color:var(--gold);
+    font-size:11px; font-weight:800; letter-spacing:2px;
+    text-transform:uppercase; padding:13px 30px;
+    border-radius:2px; cursor:pointer;
+  }
+  .cta-btn:hover { background:rgba(201,168,76,0.08); }
+  .cta-note { margin-top:10px; font-size:9.5px; color:#5a5040; }
+
+  /* ── FOOTER ── */
+  .footer {
+    padding:14px; text-align:center;
+    font-size:9px; color:#3a3020; letter-spacing:1px;
+    border-top:1px solid #1e1b14;
+  }
+
+  /* ── TOAST ── */
+  #toast {
+    display:none; position:fixed; bottom:24px; left:50%;
+    transform:translateX(-50%);
+    background:#1a1a1a; border:1px solid var(--gold);
+    color:var(--white); font-size:13px; font-weight:700;
+    padding:13px 26px; border-radius:4px; z-index:999;
+    white-space:nowrap; box-shadow:0 4px 24px rgba(0,0,0,0.6);
+  }
+  #toast.show { display:block; animation:fadeIO 3s forwards; }
+  @keyframes fadeIO {
+    0%{opacity:0;transform:translateX(-50%) translateY(8px)}
+    12%{opacity:1;transform:translateX(-50%) translateY(0)}
+    80%{opacity:1} 100%{opacity:0}
+  }
+
+  @media(max-width:420px){
+    .inc-grid { grid-template-columns:1fr; }
+    .before-after { grid-template-columns:1fr; }
+    .hero h1 { font-size:34px; }
+    .price-val { font-size:56px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- URGÊNCIA -->
+<div class="urgency-bar">🔥 Vagas limitadas — oferta por tempo limitado</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Lucilene Silva · Especialista em YouTube</div>
+  <h1>Chegou a sua hora de<em>Monetizar</em></h1>
+  <p class="hero-promise">Você vai sair daqui com um canal que <span>cresce, aparece e gera renda real.</span></p>
+  <p class="hero-sub">Com método, acompanhamento e alguém do seu lado — do zero até o dinheiro na conta.</p>
+</div>
+
+<!-- DOR -->
+<div class="pain-section">
+  <p class="pain-title">Você se reconhece em <span>algum desses cenários?</span></p>
+  <div class="pain-list">
+    <div class="pain-item"><span class="pi">✗</span>Publica vídeos mas sente que está falando para as paredes — sem crescimento, sem retorno.</div>
+    <div class="pain-item"><span class="pi">✗</span>Já tentou várias coisas, consumiu muito conteúdo, mas ainda não sabe por onde começar de verdade.</div>
+    <div class="pain-item"><span class="pi">✗</span>Sente que tem conhecimento pra passar pra frente, mas não sabe como transformar isso em renda.</div>
+    <div class="pain-item"><span class="pi">✗</span>Fica travada pela dúvida: "será que o mercado já está saturado? Será que não é pra mim?"</div>
+  </div>
+</div>
+
+<!-- VIRADA -->
+<div class="turn-section">
+  <div class="turn-label">✦ A solução existe</div>
+  <h2 class="turn-title">O que falta não é talento.<br>É <em>método e direção.</em></h2>
+  <p class="turn-text">
+    A <strong>Rota da Monetização</strong> é o programa que coloca você no caminho certo — com estratégia real, aulas práticas e meu acompanhamento pessoal. <strong>Nada de teoria sem aplicação. Só o que funciona.</strong>
+  </p>
+</div>
+
+<!-- ANTES E DEPOIS -->
+<div class="transform-section">
+  <div class="sec-title">Sua transformação</div>
+  <div class="before-after">
+    <div class="ba-box ba-before">
+      <div class="ba-tag">Antes</div>
+      <div class="ba-item">Canal parado sem crescer</div>
+      <div class="ba-item">Perdida sem método claro</div>
+      <div class="ba-item">Sem saber como monetizar</div>
+      <div class="ba-item">Sozinha tentando tudo</div>
+    </div>
+    <div class="ba-box ba-after">
+      <div class="ba-tag">Depois</div>
+      <div class="ba-item">Canal crescendo todo mês</div>
+      <div class="ba-item">Um método simples e claro</div>
+      <div class="ba-item">Renda real pelo YouTube</div>
+      <div class="ba-item">Acompanhada em cada passo</div>
+    </div>
+  </div>
+
+  <!-- MÓDULOS -->
+  <div class="sec-title" style="margin-top:20px;">O que você aprende</div>
+  <div class="mod-list">
+    <div class="mod-item"><span class="mod-n">01</span><div class="mod-text">Posicionamento & Nicho<span>Defina sobre o que falar e vire referência no seu tema</span></div></div>
+    <div class="mod-item"><span class="mod-n">02</span><div class="mod-text">Conteúdo Estratégico<span>Títulos, thumbnails e roteiros que prendem do início ao fim</span></div></div>
+    <div class="mod-item"><span class="mod-n">03</span><div class="mod-text">Crescimento Orgânico<span>Estratégias reais para o YouTube distribuir seus vídeos</span></div></div>
+    <div class="mod-item"><span class="mod-n">04</span><div class="mod-text">Monetização com AdSense<span>O caminho mais rápido até os 1.000 inscritos e 4.000 horas</span></div></div>
+    <div class="mod-item"><span class="mod-n">05</span><div class="mod-text">Vendas Orgânicas pelo YouTube<span>YouTube → WhatsApp → venda. Visualizações virando clientes</span></div></div>
+  </div>
+</div>
+
+<!-- INCLUI -->
+<div class="inc-section">
+  <div class="sec-title">Tudo que você recebe</div>
+  <div class="inc-grid">
+    <div class="inc-item"><span class="inc-icon">▶</span><div class="inc-text">Aulas gravadas<small>No seu ritmo, quando quiser</small></div></div>
+    <div class="inc-item"><span class="inc-icon">🎙</span><div class="inc-text">6 encontros ao vivo<small>Direcionamento personalizado</small></div></div>
+    <div class="inc-item"><span class="inc-icon">📋</span><div class="inc-text">Materiais exclusivos<small>Checklists e modelos prontos</small></div></div>
+    <div class="inc-item"><span class="inc-icon">👩‍💻</span><div class="inc-text">Comunidade de alunas<small>Suporte e troca de experiências</small></div></div>
+    <div class="inc-item"><span class="inc-icon">📅</span><div class="inc-text">Acesso por 1 ano<small>12 meses completos</small></div></div>
+    <div class="inc-item"><span class="inc-icon">💬</span><div class="inc-text">Suporte por 1 ano<small>Você não fica sozinha</small></div></div>
+  </div>
+</div>
+
+<!-- BÔNUS -->
+<div class="bonus-section">
+  <div class="sec-title">✦ Bônus especiais — sem custo adicional</div>
+  <div class="bonus-list">
+    <div class="bonus-item">Aula: como criar o banner profissional do canal</div>
+    <div class="bonus-item">Aula: como criar miniatura que gera clique</div>
+    <div class="bonus-item">Aula: como criar seu 1º e-book do zero</div>
+    <div class="bonus-item">Aula de comunicação em câmera</div>
+    <div class="bonus-item">Identificação de Travas e Bloqueios</div>
+  </div>
+</div>
+
+<!-- PROVA SOCIAL -->
+<div class="social-section">
+  <div class="sec-title">O que dizem as alunas</div>
+  <div class="testimonial">
+    <p>Eu ficava travada achando que não tinha nada de especial pra ensinar. Depois da mentoria entendi meu nicho, organizei meu canal e hoje já estou próxima da monetização.</p>
+    <div class="test-author">— Aluna da Rota da Monetização</div>
+  </div>
+  <div class="testimonial">
+    <p>O método da Lucilene é diferente. Ela não te deixa sozinha. Cada encontro ao vivo eu saía com clareza e sabendo exatamente o que fazer.</p>
+    <div class="test-author">— Aluna da Rota da Monetização</div>
+  </div>
+</div>
+
+<!-- PREÇO -->
+<div class="price-section">
+  <div class="sec-title" style="justify-content:center;margin-bottom:20px;">Investimento</div>
+  <div class="price-from">De R$ 897,00</div>
+  <div class="price-val"><sup>R$</sup>497</div>
+  <div class="price-save">Você economiza R$ 400,00</div>
+  <p class="price-note">Pagamento único · Acesso imediato após confirmação</p>
+  <p class="price-urgency">⚠️ Vagas limitadas — garanta a sua agora!</p>
+</div>
+
+<!-- PIX -->
+<div style="padding:20px 24px 0; background:var(--dark);">
+  <div class="sec-title">Como pagar</div>
+</div>
+
+<div style="background:var(--dark); padding-bottom:0;">
+  <div class="pix-highlight" onclick="copiarPix()">
+    <div class="pix-badge">⚡ Mais rápido e com desconto</div>
+    <span class="pix-main-icon">💸</span>
+    <div class="pix-title">Pague via PIX</div>
+    <div class="pix-value">R$ 497,00 · acesso liberado na hora</div>
+    <div class="pix-cta"><span>👆</span> Toque aqui para copiar o código PIX</div>
+    <div class="pix-sub">Cole no app do banco e pronto — é rápido e seguro!</div>
+  </div>
+
+  <div class="pix-code-area" id="pixArea">
+    <p>Copie o código abaixo e cole no app do seu banco:</p>
+    <code id="pixCode"></code>
+    <span class="copy-again" onclick="copiarPix()">📋 Copiar novamente</span>
+  </div>
+
+  <div class="card-pay">
+    <span class="card-pay-icon">💳</span>
+    <div class="card-pay-text">Prefere pagar no cartão de crédito?
+      <small>Me chama no privado que te envio o link de pagamento!</small>
+    </div>
+  </div>
+
+  <a href="https://wa.me/5567981573405?text=Ol%C3%A1%20Lucilene%2C%20estou%20com%20dificuldade%20para%20efetuar%20o%20pagamento%20da%20Rota%20da%20Monetiza%C3%A7%C3%A3o%2C%20pode%20me%20ajudar%3F" target="_blank" class="wa-btn">
+    <span class="wa-icon">📲</span>
+    <div class="wa-title">Não conseguiu pagar?</div>
+    <div class="wa-sub">Me chama no WhatsApp que te ajudo a finalizar!</div>
+    <div class="wa-cta"><span>💬</span> Falar no WhatsApp</div>
+  </a>
+
+  <!-- LEMBRETE PÓS-PAGAMENTO -->
+  <div style="margin:12px 24px 0; background:#13100a; border:1px solid rgba(201,168,76,0.3); border-radius:3px; padding:16px;">
+    <div style="font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:10px;">📌 Após o pagamento</div>
+    <p style="font-size:12px;color:var(--white);line-height:1.75;font-weight:500;">
+      Me envie o <strong style="color:var(--gold);">comprovante de pagamento</strong> + o <strong style="color:var(--gold);">seu e-mail</strong> pelo WhatsApp no número <strong style="color:var(--gold);">(67) 98157-3405</strong> para que eu libere o seu acesso <strong style="color:var(--gold);">imediatamente!</strong> ⚡
+    </p>
+  </div>
+
+  <!-- GARANTIA -->
+  <div class="guarantee">
+    <span class="guarantee-icon">🔒</span>
+    <div class="guarantee-text">
+      <strong>Compra 100% segura</strong>
+      Acesso liberado imediatamente após a confirmação do pagamento. Você está em boas mãos.
+    </div>
+  </div>
+</div>
+
+<!-- CTA FINAL -->
+<div class="cta-block">
+  <p class="cta-text">Tem dúvidas ou quer conversar antes de entrar?<br><strong>Me chama, estou aqui pra te ajudar! 💬</strong></p>
+  <div class="cta-btn">📩 Me chama no privado</div>
+  <p class="cta-note">Vagas limitadas · @eulucilenesilvaa</p>
+</div>
+
+<div class="footer">Criado com amor por Lucilene Silva · Especialista em YouTube e Produtos Digitais</div>
+
+<div id="toast">✅ Código PIX copiado! Cole no app do seu banco.</div>
+
+<script>
+  function field(id, value) {
+    return `${id}${String(value.length).padStart(2,'0')}${value}`;
+  }
+  function crc16(str) {
+    let crc = 0xFFFF;
+    for (let i = 0; i < str.length; i++) {
+      crc ^= str.charCodeAt(i) << 8;
+      for (let j = 0; j < 8; j++) {
+        crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+        crc &= 0xFFFF;
+      }
+    }
+    return crc.toString(16).toUpperCase().padStart(4,'0');
+  }
+  function buildPix({ key, name, city, amount, txid }) {
+    const info = field('26', field('00','br.gov.bcb.pix') + field('01', key));
+    const additional = field('62', field('05', txid));
+    const base =
+      field('00','01') + info +
+      field('52','0000') + field('53','986') +
+      field('54', amount.toFixed(2)) +
+      field('58','BR') +
+      field('59', name.substring(0,25)) +
+      field('60', city.substring(0,15)) +
+      additional + '6304';
+    return base + crc16(base);
+  }
+
+  const pixPayload = buildPix({
+    key: '41778145000103',
+    name: 'Lucilene Silva Soares',
+    city: 'Brasil',
+    amount: 497.00,
+    txid: 'ROTAMONETIZACAO'
+  });
+
+  function copiarPix() {
+    document.getElementById('pixCode').textContent = pixPayload;
+    document.getElementById('pixArea').style.display = 'block';
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(pixPayload).then(showToast).catch(fallbackCopy);
+    } else { fallbackCopy(); }
+  }
+  function fallbackCopy() {
+    const el = document.createElement('textarea');
+    el.value = pixPayload; el.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(el); el.select();
+    document.execCommand('copy'); document.body.removeChild(el);
+    showToast();
+  }
+  function showToast() {
+    const t = document.getElementById('toast');
+    t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3100);
+  }
+</script>
+</body>
+</html>
